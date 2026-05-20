@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="light" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Chi tiết công việc</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f7f9fc",
+                        "secondary-fixed-dim": "#17deca",
+                        "on-surface-variant": "#494456",
+                        "on-tertiary-fixed-variant": "#4622c0",
+                        "on-primary-fixed": "#22005d",
+                        "inverse-primary": "#cfbdff",
+                        "on-secondary-fixed-variant": "#005048",
+                        "surface-container-low": "#f2f4f7",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#6200ee",
+                        "surface-container-highest": "#e0e3e6",
+                        "tertiary-fixed": "#e5deff",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "outline": "#7a7488",
+                        "on-tertiary-fixed": "#1a0063",
+                        "tertiary-fixed-dim": "#c9bfff",
+                        "on-tertiary-container": "#cbc1ff",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#cbc3d9",
+                        "surface-container": "#eceef1",
+                        "secondary-container": "#4af8e3",
+                        "on-secondary-container": "#006f64",
+                        "secondary": "#006a60",
+                        "inverse-surface": "#2d3133",
+                        "primary-fixed-dim": "#cfbdff",
+                        "on-primary-container": "#d0beff",
+                        "surface-variant": "#e0e3e6",
+                        "surface": "#f7f9fc",
+                        "surface-container-high": "#e6e8eb",
+                        "inverse-on-surface": "#eff1f4",
+                        "tertiary": "#3b0db6",
+                        "on-background": "#191c1e",
+                        "surface-tint": "#6d23f9",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "on-error": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary-container": "#5335cd",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "primary-fixed": "#e8ddff",
+                        "surface-bright": "#f7f9fc",
+                        "primary": "#4800b2",
+                        "surface-dim": "#d8dadd",
+                        "on-secondary-fixed": "#00201c",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#4ffbe6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "gutter": "16px",
+                        "margin-tablet": "24px",
+                        "baseline": "8px",
+                        "md": "16px",
+                        "margin-mobile": "16px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "title-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-sans">
+<!-- TopAppBar -->
+<header class="bg-surface shadow-sm sticky top-0 z-40 flex justify-between items-center w-full px-margin-mobile h-[56px]">
+<button aria-label="Go back" class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-title-lg text-title-lg text-on-surface font-medium truncate flex-1 text-center px-4">
+            Chi tiết công việc
+        </h1>
+<button aria-label="Edit task" class="p-2 rounded-full hover:bg-surface-container-high transition-colors text-on-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 p-margin-mobile flex flex-col gap-md max-w-3xl mx-auto w-full">
+<!-- Main Content Card -->
+<article class="bg-surface-container-lowest rounded-xl shadow-sm p-md flex flex-col gap-sm border border-outline-variant/30">
+<div class="flex flex-wrap gap-sm mb-xs">
+<!-- Badges -->
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-error-container text-on-error-container font-label-md text-label-md">
+                    Cao
+                </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label-md text-label-md">
+                    Học tập
+                </span>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-variant text-on-surface-variant font-label-md text-label-md ml-auto">
+                    Chưa hoàn thành
+                </span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface break-words">
+                Ôn thi môn Lập trình Android
+            </h2>
+<div class="h-px bg-outline-variant/50 w-full my-sm"></div>
+<!-- Info Sections -->
+<div class="flex flex-col gap-gutter">
+<!-- Mô tả -->
+<section>
+<h3 class="font-title-md text-title-md text-on-surface-variant mb-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+                        Mô tả
+                    </h3>
+<p class="font-body-md text-body-md text-on-surface">
+                        Xem lại bài giảng từ tuần 1 đến tuần 10. Tập trung phần RecyclerView và SQLite.
+                    </p>
+</section>
+<!-- Ghi chú -->
+<section>
+<h3 class="font-title-md text-title-md text-on-surface-variant mb-xs flex items-center gap-xs">
+<span class="material-symbols-outlined text-[20px]" data-icon="sticky_note_2">sticky_note_2</span>
+                        Ghi chú
+                    </h3>
+<p class="font-body-md text-body-md text-on-surface bg-surface-container rounded-lg p-sm">
+                        Tập trung phần RecyclerView và SQLite
+                    </p>
+</section>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md mt-sm">
+<!-- Deadline -->
+<div class="flex items-start gap-sm">
+<div class="p-2 rounded-full bg-error-container/50 text-error flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]" data-icon="event">event</span>
+</div>
+<div>
+<span class="block font-label-md text-label-md text-on-surface-variant">Deadline</span>
+<span class="block font-body-md text-body-md text-on-surface font-medium">20/03/2025</span>
+</div>
+</div>
+<!-- Metadata (Created/Modified) -->
+<div class="flex flex-col gap-sm text-on-surface-variant font-label-md text-label-md justify-center md:items-end">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="add_circle">add_circle</span>
+<span>Tạo lúc: 10/03/2025 08:30</span>
+</div>
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="update">update</span>
+<span>Sửa lúc: 10/03/2025 10:15</span>
+</div>
+</div>
+</div>
+</div>
+</article>
+</main>
+<!-- Action Buttons (Bottom) -->
+<div class="bg-surface-container-lowest border-t border-outline-variant/30 p-margin-mobile flex flex-col gap-sm sticky bottom-0 z-40 max-w-3xl mx-auto w-full shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+<button class="w-full bg-secondary text-on-secondary py-3 px-4 rounded-lg font-label-lg text-label-lg hover:bg-on-secondary-container transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="check_circle" data-weight="fill">check_circle</span>
+            Đánh dấu Hoàn thành
+        </button>
+<button class="w-full border-2 border-outline-variant text-on-surface py-[10px] px-4 rounded-lg font-label-lg text-label-lg hover:bg-surface-variant transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+            Chỉnh sửa công việc
+        </button>
+</div>
+</body></html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Lịch công việc</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e0e3e6",
+                        "surface-container-high": "#e6e8eb",
+                        "primary-container": "#6200ee",
+                        "outline": "#7a7488",
+                        "on-secondary": "#ffffff",
+                        "primary": "#4800b2",
+                        "inverse-primary": "#cfbdff",
+                        "background": "#f7f9fc",
+                        "surface-dim": "#d8dadd",
+                        "on-background": "#191c1e",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#4622c0",
+                        "inverse-on-surface": "#eff1f4",
+                        "tertiary-container": "#5335cd",
+                        "surface-container-low": "#f2f4f7",
+                        "on-primary-fixed": "#22005d",
+                        "tertiary-fixed-dim": "#c9bfff",
+                        "tertiary": "#3b0db6",
+                        "on-tertiary-fixed": "#1a0063",
+                        "on-primary-container": "#d0beff",
+                        "on-secondary-fixed": "#00201c",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#4af8e3",
+                        "secondary-fixed": "#4ffbe6",
+                        "surface-tint": "#6d23f9",
+                        "surface-bright": "#f7f9fc",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#17deca",
+                        "on-secondary-fixed-variant": "#005048",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fc",
+                        "on-surface-variant": "#494456",
+                        "outline-variant": "#cbc3d9",
+                        "surface-container-highest": "#e0e3e6",
+                        "secondary": "#006a60",
+                        "primary-fixed-dim": "#cfbdff",
+                        "on-secondary-container": "#006f64",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#cbc1ff",
+                        "tertiary-fixed": "#e5deff",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#e8ddff",
+                        "surface-container": "#eceef1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "margin-tablet": "24px",
+                        "baseline": "8px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md h-screen flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface shadow-sm flex justify-between items-center w-full px-margin-mobile h-[56px] sticky top-0 z-40">
+<button aria-label="Back" class="text-primary dark:text-inverse-primary hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-full p-2">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-title-lg text-title-lg-mobile font-medium text-on-surface dark:text-inverse-on-surface flex-1 text-center">Lịch công việc</h1>
+<button aria-label="More options" class="text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-colors rounded-full p-2">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 overflow-y-auto pb-24">
+<!-- Calendar Widget -->
+<div class="bg-surface rounded-xl shadow-sm mx-margin-mobile my-md p-md border border-outline-variant/30">
+<!-- Calendar Header -->
+<div class="flex justify-between items-center mb-md">
+<button class="text-on-surface-variant hover:bg-surface-variant rounded-full p-1"><span class="material-symbols-outlined">chevron_left</span></button>
+<h2 class="font-title-md text-title-md font-medium text-on-surface">Tháng 10, 2023</h2>
+<button class="text-on-surface-variant hover:bg-surface-variant rounded-full p-1"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+<!-- Days of week -->
+<div class="grid grid-cols-7 gap-1 text-center mb-sm">
+<div class="font-label-md text-label-md text-on-surface-variant">T2</div>
+<div class="font-label-md text-label-md text-on-surface-variant">T3</div>
+<div class="font-label-md text-label-md text-on-surface-variant">T4</div>
+<div class="font-label-md text-label-md text-on-surface-variant">T5</div>
+<div class="font-label-md text-label-md text-on-surface-variant">T6</div>
+<div class="font-label-md text-label-md text-on-surface-variant">T7</div>
+<div class="font-label-md text-label-md text-on-surface-variant">CN</div>
+</div>
+<!-- Calendar Grid -->
+<div class="grid grid-cols-7 gap-1 text-center">
+<!-- Empty slots for previous month -->
+<div class="h-10 w-10 flex items-center justify-center"></div>
+<div class="h-10 w-10 flex items-center justify-center"></div>
+<!-- Days -->
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">1</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">2</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">3</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">4</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">5</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer relative">
+                    6
+                    <span class="absolute bottom-1 w-1 h-1 bg-primary rounded-full"></span>
+</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer relative">
+                    7
+                    <span class="absolute bottom-1 w-1 h-1 bg-error rounded-full"></span>
+</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">8</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">9</div>
+<!-- Selected Day -->
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md bg-primary text-on-primary shadow-sm cursor-pointer relative">
+                    10
+                </div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">11</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer relative">
+                    12
+                    <span class="absolute bottom-1 w-1 h-1 bg-tertiary rounded-full"></span>
+</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">13</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">14</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface hover:bg-surface-container-high cursor-pointer">15</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">16</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">17</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">18</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">19</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">20</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">21</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">22</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">23</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">24</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">25</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">26</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">27</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">28</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">29</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">30</div>
+<div class="h-10 w-10 flex items-center justify-center rounded-full font-body-md text-body-md text-on-surface-variant opacity-50">31</div>
+</div>
+</div>
+<!-- Task List Header -->
+<div class="px-margin-mobile flex justify-between items-end mb-sm">
+<h3 class="font-title-md text-title-md font-medium text-on-surface">Công việc ngày 10/10</h3>
+<span class="font-label-md text-label-md text-on-surface-variant bg-surface-container px-2 py-1 rounded-full">3 nhiệm vụ</span>
+</div>
+<!-- Task List -->
+<div class="px-margin-mobile flex flex-col gap-sm">
+<!-- Task Item 1 -->
+<div class="bg-surface rounded-lg shadow-sm border border-outline-variant/20 p-md flex items-start gap-md hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-1 h-full bg-error rounded-full self-stretch"></div>
+<div class="flex-1">
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium line-clamp-1">Hoàn thiện báo cáo quý 3</h4>
+<div class="flex items-center text-on-surface-variant mt-xs">
+<span class="material-symbols-outlined text-[16px] mr-1">schedule</span>
+<span class="font-label-md text-label-md">09:00 - 11:30</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary rounded-full p-1"><span class="material-symbols-outlined">radio_button_unchecked</span></button>
+</div>
+<!-- Task Item 2 -->
+<div class="bg-surface rounded-lg shadow-sm border border-outline-variant/20 p-md flex items-start gap-md hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-1 h-full bg-primary rounded-full self-stretch"></div>
+<div class="flex-1">
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium line-clamp-1">Họp team thiết kế UI/UX</h4>
+<div class="flex items-center text-on-surface-variant mt-xs">
+<span class="material-symbols-outlined text-[16px] mr-1">schedule</span>
+<span class="font-label-md text-label-md">14:00 - 15:00</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary rounded-full p-1"><span class="material-symbols-outlined">radio_button_unchecked</span></button>
+</div>
+<!-- Task Item 3 -->
+<div class="bg-surface rounded-lg shadow-sm border border-outline-variant/20 p-md flex items-start gap-md hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="w-1 h-full bg-tertiary rounded-full self-stretch"></div>
+<div class="flex-1">
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium line-clamp-1">Gửi email cho đối tác</h4>
+<div class="flex items-center text-on-surface-variant mt-xs">
+<span class="font-label-md text-label-md">Cả ngày</span>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-primary rounded-full p-1"><span class="material-symbols-outlined">radio_button_unchecked</span></button>
+</div>
+<!-- Empty State (Hidden by default for this example, but structurally present) -->
+<div class="hidden flex-col items-center justify-center py-xl text-center">
+<div class="w-32 h-32 mb-4 bg-surface-container rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant opacity-50">free_cancellation</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Không có công việc nào trong ngày này</p>
+</div>
+</div>
+<!-- FAB -->
+<button class="fixed bottom-24 right-margin-mobile w-14 h-14 bg-primary text-on-primary rounded-xl shadow-lg flex items-center justify-center hover:bg-primary/90 transition-transform hover:scale-105 z-50">
+<span class="material-symbols-outlined">add</span>
+</button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface dark:bg-surface-container shadow-[0_-1px_3px_rgba(0,0,0,0.05)] md:hidden">
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all rounded-lg group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="task_alt">task_alt</span>
+<span class="font-label-md text-label-md mt-1">Tasks</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 scale-110 duration-200">
+<span class="material-symbols-outlined filled" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md mt-1 font-bold">Calendar</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all rounded-lg group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-md text-label-md mt-1">Stats</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-surface-variant dark:hover:bg-inverse-surface transition-all rounded-lg group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md mt-1">Settings</span>
+</button>
+</nav>
+</body></html>

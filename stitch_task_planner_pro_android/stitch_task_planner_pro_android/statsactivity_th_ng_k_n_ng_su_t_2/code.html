@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thống kê năng suất - TaskFlow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-container": "#5335cd",
+                      "surface-container": "#eceef1",
+                      "on-secondary-fixed-variant": "#005048",
+                      "tertiary": "#3b0db6",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#494456",
+                      "secondary-fixed-dim": "#17deca",
+                      "secondary-container": "#4af8e3",
+                      "inverse-surface": "#2d3133",
+                      "surface-variant": "#e0e3e6",
+                      "on-secondary-fixed": "#00201c",
+                      "secondary": "#006a60",
+                      "surface-tint": "#6d23f9",
+                      "surface": "#f7f9fc",
+                      "primary-container": "#6200ee",
+                      "secondary-fixed": "#4ffbe6",
+                      "outline-variant": "#cbc3d9",
+                      "primary-fixed-dim": "#cfbdff",
+                      "surface-container-high": "#e6e8eb",
+                      "on-secondary-container": "#006f64",
+                      "primary": "#4800b2",
+                      "on-background": "#191c1e",
+                      "surface-dim": "#d8dadd",
+                      "tertiary-fixed-dim": "#c9bfff",
+                      "outline": "#7a7488",
+                      "on-tertiary-fixed": "#1a0063",
+                      "on-primary-fixed-variant": "#5300cd",
+                      "surface-container-low": "#f2f4f7",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#eff1f4",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "inverse-primary": "#cfbdff",
+                      "surface-bright": "#f7f9fc",
+                      "on-primary-container": "#d0beff",
+                      "error-container": "#ffdad6",
+                      "background": "#f7f9fc",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "tertiary-fixed": "#e5deff",
+                      "primary-fixed": "#e8ddff",
+                      "on-tertiary-fixed-variant": "#4622c0",
+                      "on-primary-fixed": "#22005d",
+                      "on-tertiary": "#ffffff",
+                      "on-surface": "#191c1e",
+                      "surface-container-highest": "#e0e3e6",
+                      "on-tertiary-container": "#cbc1ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "xl": "32px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "xs": "4px",
+                      "gutter": "16px",
+                      "md": "16px",
+                      "baseline": "8px",
+                      "margin-tablet": "24px"
+              },
+              "fontFamily": {
+                      "title-md": ["Inter"],
+                      "body-md": ["Inter"],
+                      "title-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "label-md": ["Inter"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "title-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500"}],
+                      "body-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400"}],
+                      "title-lg": ["22px", {"lineHeight": "28px", "fontWeight": "500"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500"}],
+                      "body-lg": ["16px", {"lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "600"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500"}],
+                      "display-lg": ["57px", {"lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "400"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .pb-safe { padding-bottom: env(safe-area-inset-bottom); }
+        
+        /* Custom styles for charts */
+        .pie-chart {
+            background: conic-gradient(theme('colors.primary') 0% 75%, theme('colors.surface-variant') 75% 100%);
+            border-radius: 50%;
+        }
+        
+        .bar-chart-bar {
+            background-color: theme('colors.primary');
+            border-radius: 4px 4px 0 0;
+            transition: height 0.3s ease;
+        }
+        
+        .progress-bar-fill {
+            background-color: theme('colors.primary');
+            border-radius: 9999px;
+            transition: width 0.3s ease;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="antialiased min-h-screen flex flex-col pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-on-background shadow-sm dark:shadow-none docked full-width top-0 sticky z-40">
+<div class="flex justify-between items-center w-full h-14 px-4">
+<button class="text-primary dark:text-primary-fixed hover:bg-surface-variant/50 dark:hover:bg-surface-container-highest transition-colors rounded-full p-2 active:scale-95 duration-150 ease-in-out">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-title-lg text-title-lg font-bold text-primary dark:text-primary-fixed">Thống kê năng suất</h1>
+<button class="w-8 h-8 rounded-full overflow-hidden hover:bg-surface-variant/50 dark:hover:bg-surface-container-highest transition-colors active:scale-95 duration-150 ease-in-out">
+<img alt="User profile photo" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwPcdeBjjw-3oLAbYSOQLBCBGI6PgttosOeUAV1tg3Ikpj2KC-1g4jDWqjpOpYjgXb3s78tz6Uy509u5XpRl0MSgU3oEOL0KXgTKuylOGeEGBFrgOrqHS3xSlDmRIYHwop4AAzs_5WT6gF6drSg3YqgfyuSS_1rm6UoQ1BUSH7U0Fl6BRtqQGJUvA2p-CYlxyYGUMWWZS69pKSiX41GqpLjkuUuAzgr6gl8hQQa71LzvAHoeQpmhf8WoH0-sAna7k9lUkVb_zHaiup"/>
+</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 w-full max-w-[1200dp] mx-auto p-margin-mobile md:p-margin-tablet grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md md:gap-lg">
+<!-- Overview Card (Pie Chart) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_2px_4px_rgba(0,0,0,0.08)] p-md col-span-1 md:col-span-2 lg:col-span-1 flex flex-col items-center justify-center">
+<h2 class="font-title-md text-title-md text-on-surface w-full mb-lg text-left">Tổng quan</h2>
+<div class="relative w-48 h-48 pie-chart flex items-center justify-center mb-md">
+<div class="absolute inset-2 bg-surface-container-lowest rounded-full flex flex-col items-center justify-center">
+<span class="font-headline-lg text-headline-lg text-primary">75%</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Hoàn thành</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mt-sm">Bạn đã hoàn thành 45/60 công việc trong tuần này.</p>
+</section>
+<!-- 7 Days Card (Bar Chart) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_2px_4px_rgba(0,0,0,0.08)] p-md col-span-1 md:col-span-2 lg:col-span-2 flex flex-col">
+<h2 class="font-title-md text-title-md text-on-surface mb-lg">7 Ngày qua</h2>
+<div class="flex-1 flex items-end justify-between gap-2 h-48 mt-auto pb-4 border-b border-surface-variant relative">
+<!-- Y-axis indicators -->
+<div class="absolute left-0 top-0 h-full w-full flex flex-col justify-between pointer-events-none opacity-20">
+<div class="border-t border-outline w-full"></div>
+<div class="border-t border-outline w-full"></div>
+<div class="border-t border-outline w-full"></div>
+</div>
+<!-- Bars -->
+<div class="flex flex-col items-center w-full z-10 group">
+<div class="bar-chart-bar w-full max-w-[32px] h-[40%] group-hover:bg-primary-container transition-colors"></div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-2">T2</span>
+</div>
+<div class="flex flex-col items-center w-full z-10 group">
+<div class="bar-chart-bar w-full max-w-[32px] h-[60%] group-hover:bg-primary-container transition-colors"></div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-2">T3</span>
+</div>
+<div class="flex flex-col items-center w-full z-10 group">
+<div class="bar-chart-bar w-full max-w-[32px] h-[85%] bg-tertiary group-hover:bg-tertiary-container transition-colors"></div> <!-- Highlighted day -->
+<span class="font-label-md text-label-md text-on-surface-variant mt-2">T4</span>
+</div>
+<div class="flex flex-col items-center w-full z-10 group">
+<div class="bar-chart-bar w-full max-w-[32px] h-[50%] group-hover:bg-primary-container transition-colors"></div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-2">T5</span>
+</div>
+<div class="flex flex-col items-center w-full z-10 group">
+<div class="bar-chart-bar w-full max-w-[32px] h-[75%] group-hover:bg-primary-container transition-colors"></div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-2">T6</span>
+</div>
+<div class="flex flex-col items-center w-full z-10 group">
+<div class="bar-chart-bar w-full max-w-[32px] h-[30%] group-hover:bg-primary-container transition-colors opacity-60"></div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-2">T7</span>
+</div>
+<div class="flex flex-col items-center w-full z-10 group">
+<div class="bar-chart-bar w-full max-w-[32px] h-[20%] group-hover:bg-primary-container transition-colors opacity-60"></div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-2">CN</span>
+</div>
+</div>
+</section>
+<!-- Categories Card (Progress Bars) -->
+<section class="bg-surface-container-lowest rounded-xl shadow-[0_2px_4px_rgba(0,0,0,0.08)] p-md col-span-1 md:col-span-2 lg:col-span-3">
+<h2 class="font-title-md text-title-md text-on-surface mb-lg">Phân loại</h2>
+<div class="space-y-md">
+<!-- Học tập -->
+<div>
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-lg text-label-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="school">school</span>
+                            Học tập
+                        </span>
+<span class="font-body-md text-body-md text-on-surface-variant">12/15</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2 overflow-hidden">
+<div class="progress-bar-fill h-2 bg-secondary" style="width: 80%"></div>
+</div>
+</div>
+<!-- Công việc -->
+<div>
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-lg text-label-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="work">work</span>
+                            Công việc
+                        </span>
+<span class="font-body-md text-body-md text-on-surface-variant">25/30</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2 overflow-hidden">
+<div class="progress-bar-fill h-2 bg-primary" style="width: 83%"></div>
+</div>
+</div>
+<!-- Cá nhân -->
+<div>
+<div class="flex justify-between items-center mb-sm">
+<span class="font-label-lg text-label-lg text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary" data-icon="person">person</span>
+                            Cá nhân
+                        </span>
+<span class="font-body-md text-body-md text-on-surface-variant">8/15</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2 overflow-hidden">
+<div class="progress-bar-fill h-2 bg-tertiary" style="width: 53%"></div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface-container dark:bg-surface-dim shadow-[0_-1px_4px_rgba(0,0,0,0.08)] docked full-width bottom-0 rounded-t-xl fixed left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:text-primary dark:hover:text-primary-fixed transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="assignment">assignment</span>
+<span class="font-label-md text-label-md mt-1">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:text-primary dark:hover:text-primary-fixed transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md mt-1">Calendar</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-tertiary-container dark:bg-tertiary text-on-tertiary-container dark:text-on-tertiary rounded-full px-5 py-1 scale-90 duration-200 pointer-events-none" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring" data-weight="fill" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-label-md text-label-md mt-1 font-bold">Stats</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-5 py-1 hover:text-primary dark:hover:text-primary-fixed transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md mt-1">Settings</span>
+</a>
+</nav>
+<!-- SideNav (Web Only - Desktop/Tablet) -->
+<nav class="hidden md:flex flex-col fixed left-0 top-14 bottom-0 w-64 bg-surface border-r border-surface-variant z-30 pt-md">
+<div class="px-md flex flex-col gap-sm">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="assignment">assignment</span>
+<span class="font-label-lg text-label-lg">Tasks</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-lg text-label-lg">Calendar</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg bg-tertiary-container text-on-tertiary-container font-medium pointer-events-none" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring" data-weight="fill" style="font-variation-settings: 'FILL' 1;">monitoring</span>
+<span class="font-label-lg text-label-lg font-bold">Stats</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-on-surface-variant hover:bg-surface-variant/50 transition-colors mt-auto mb-md" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-lg text-label-lg">Settings</span>
+</a>
+</div>
+</nav>
+<!-- Adjust main content padding for desktop sidebar -->
+<style>
+        @media (min-width: 768px) {
+            main {
+                padding-left: calc(16rem + theme('spacing.margin-tablet')); /* 64px (sidebar) + 24px margin */
+            }
+        }
+    </style>
+</body></html>

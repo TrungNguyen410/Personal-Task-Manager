@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Thống kê năng suất</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#e0e3e6",
+                        "surface-container-high": "#e6e8eb",
+                        "primary-container": "#6200ee",
+                        "outline": "#7a7488",
+                        "on-secondary": "#ffffff",
+                        "primary": "#4800b2",
+                        "inverse-primary": "#cfbdff",
+                        "background": "#f7f9fc",
+                        "surface-dim": "#d8dadd",
+                        "on-background": "#191c1e",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#4622c0",
+                        "inverse-on-surface": "#eff1f4",
+                        "tertiary-container": "#5335cd",
+                        "surface-container-low": "#f2f4f7",
+                        "on-primary-fixed": "#22005d",
+                        "tertiary-fixed-dim": "#c9bfff",
+                        "tertiary": "#3b0db6",
+                        "on-tertiary-fixed": "#1a0063",
+                        "on-primary-container": "#d0beff",
+                        "on-secondary-fixed": "#00201c",
+                        "on-primary-fixed-variant": "#5300cd",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#4af8e3",
+                        "secondary-fixed": "#4ffbe6",
+                        "surface-tint": "#6d23f9",
+                        "surface-bright": "#f7f9fc",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#17deca",
+                        "on-secondary-fixed-variant": "#005048",
+                        "error": "#ba1a1a",
+                        "surface": "#f7f9fc",
+                        "on-surface-variant": "#494456",
+                        "outline-variant": "#cbc3d9",
+                        "surface-container-highest": "#e0e3e6",
+                        "secondary": "#006a60",
+                        "primary-fixed-dim": "#cfbdff",
+                        "on-secondary-container": "#006f64",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-container": "#cbc1ff",
+                        "tertiary-fixed": "#e5deff",
+                        "on-surface": "#191c1e",
+                        "primary-fixed": "#e8ddff",
+                        "surface-container": "#eceef1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "16px",
+                        "lg": "24px",
+                        "margin-tablet": "24px",
+                        "baseline": "8px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "gutter": "16px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "title-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.1px", "fontWeight": "500" }],
+                        "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.5px", "fontWeight": "500" }],
+                        "title-lg": ["22px", { "lineHeight": "28px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0.5px", "fontWeight": "400" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+                        "display-lg": ["57px", { "lineHeight": "64px", "letterSpacing": "-0.25px", "fontWeight": "400" }],
+                        "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.25px", "fontWeight": "400" }],
+                        "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0.15px", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col pb-[80px]">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-margin-mobile h-[56px] sticky top-0 z-40 bg-surface shadow-sm">
+<button class="text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-title-lg text-title-lg-mobile font-medium text-on-surface">Thống kê năng suất</h1>
+<button class="text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="flex-1 px-margin-mobile py-lg space-y-xl">
+<!-- Tổng quan (Overview) -->
+<section>
+<h2 class="font-title-md text-title-md text-on-surface mb-md">Tổng quan</h2>
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_4px_rgba(0,0,0,0.08)] p-md flex items-center gap-lg border border-outline-variant/30">
+<!-- Pie Chart Representation -->
+<div class="relative w-24 h-24 flex-shrink-0">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="100, 100" stroke-width="4"></path>
+<path class="text-primary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="75, 100" stroke-linecap="round" stroke-width="4"></path>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-title-md text-title-md font-bold text-primary">75%</span>
+</div>
+</div>
+<div class="flex-1 space-y-sm">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary block"></span>
+<span class="font-body-md text-body-md text-on-surface">Hoàn thành</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">45</span>
+</div>
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-surface-container-highest block"></span>
+<span class="font-body-md text-body-md text-on-surface-variant">Chưa hoàn thành</span>
+</div>
+<span class="font-label-lg text-label-lg text-on-surface-variant">15</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 7 Ngày qua (Trend) -->
+<section>
+<h2 class="font-title-md text-title-md text-on-surface mb-md">7 Ngày qua</h2>
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_4px_rgba(0,0,0,0.08)] p-md border border-outline-variant/30">
+<div class="flex items-end justify-between h-32 gap-2 mb-2">
+<!-- Bars -->
+<div class="w-full bg-surface-container-high rounded-t-sm relative h-full flex items-end"><div class="w-full bg-primary rounded-t-sm" style="height: 40%"></div></div>
+<div class="w-full bg-surface-container-high rounded-t-sm relative h-full flex items-end"><div class="w-full bg-primary rounded-t-sm" style="height: 60%"></div></div>
+<div class="w-full bg-surface-container-high rounded-t-sm relative h-full flex items-end"><div class="w-full bg-primary rounded-t-sm" style="height: 30%"></div></div>
+<div class="w-full bg-surface-container-high rounded-t-sm relative h-full flex items-end"><div class="w-full bg-primary rounded-t-sm" style="height: 80%"></div></div>
+<div class="w-full bg-surface-container-high rounded-t-sm relative h-full flex items-end"><div class="w-full bg-primary rounded-t-sm" style="height: 90%"></div></div>
+<div class="w-full bg-surface-container-high rounded-t-sm relative h-full flex items-end"><div class="w-full bg-primary rounded-t-sm" style="height: 50%"></div></div>
+<div class="w-full bg-surface-container-high rounded-t-sm relative h-full flex items-end"><div class="w-full bg-primary rounded-t-sm" style="height: 100%"></div></div>
+</div>
+<div class="flex justify-between items-center font-label-md text-label-md text-on-surface-variant">
+<span class="flex-1 text-center">T2</span>
+<span class="flex-1 text-center">T3</span>
+<span class="flex-1 text-center">T4</span>
+<span class="flex-1 text-center">T5</span>
+<span class="flex-1 text-center">T6</span>
+<span class="flex-1 text-center">T7</span>
+<span class="flex-1 text-center">CN</span>
+</div>
+</div>
+</section>
+<!-- Danh mục (Categories) -->
+<section>
+<h2 class="font-title-md text-title-md text-on-surface mb-md">Phân loại</h2>
+<div class="space-y-sm">
+<!-- Category 1 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_4px_rgba(0,0,0,0.08)] p-md border border-outline-variant/30 flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container flex-shrink-0">
+<span class="material-symbols-outlined filled" data-icon="school">school</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-lg text-body-lg font-medium text-on-surface">Học tập</span>
+<span class="font-label-md text-label-md text-on-surface-variant">12/15</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-tertiary h-1.5 rounded-full" style="width: 80%"></div>
+</div>
+</div>
+</div>
+<!-- Category 2 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_4px_rgba(0,0,0,0.08)] p-md border border-outline-variant/30 flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container flex-shrink-0">
+<span class="material-symbols-outlined filled" data-icon="work">work</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-lg text-body-lg font-medium text-on-surface">Công việc</span>
+<span class="font-label-md text-label-md text-on-surface-variant">25/30</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-secondary h-1.5 rounded-full" style="width: 83%"></div>
+</div>
+</div>
+</div>
+<!-- Category 3 -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_2px_4px_rgba(0,0,0,0.08)] p-md border border-outline-variant/30 flex items-center gap-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container flex-shrink-0">
+<span class="material-symbols-outlined filled" data-icon="person">person</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-lg text-body-lg font-medium text-on-surface">Cá nhân</span>
+<span class="font-label-md text-label-md text-on-surface-variant">8/15</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-1.5">
+<div class="bg-primary h-1.5 rounded-full" style="width: 53%"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-2 pb-safe bg-surface border-t border-outline-variant/50">
+<!-- Item 1: Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-all px-4 py-1 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="task_alt">task_alt</span>
+<span class="font-label-md text-label-md">Tasks</span>
+</button>
+<!-- Item 2: Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-all px-4 py-1 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-md text-label-md">Calendar</span>
+</button>
+<!-- Item 3: Active (Stats) -->
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 scale-110 duration-200">
+<span class="material-symbols-outlined filled mb-1" data-icon="bar_chart">bar_chart</span>
+<span class="font-label-md text-label-md font-bold">Stats</span>
+</button>
+<!-- Item 4: Inactive -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-variant transition-all px-4 py-1 rounded-lg">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</button>
+</nav>
+</body></html>
